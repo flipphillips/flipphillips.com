@@ -11,6 +11,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -51,6 +52,49 @@ function getUrls() {
   return urls;
 }
 
+/**
+ * Perform an HTTP request via Node fetch, falling back to `curl` if Node's
+ * TLS trust store lacks a local/campus root certificate.
+ */
+async function httpRequest(url, { method = 'GET', headers = {}, body } = {}) {
+  try {
+    const res = await fetch(url, { method, headers, body });
+    const text = method === 'HEAD' ? '' : await res.text();
+    return { ok: res.ok, status: res.status, statusText: res.statusText, text };
+  } catch (fetchErr) {
+    try {
+      const args = ['-sS', '-X', method, '-w', '\n%{http_code}'];
+      if (method === 'HEAD') args.push('-I');
+      for (const [k, v] of Object.entries(headers)) {
+        args.push('-H', `${k}: ${v}`);
+      }
+      if (body !== undefined) {
+        args.push('--data-binary', '@-');
+      }
+      args.push(url);
+
+      const raw = execFileSync('curl', args, {
+        input: body,
+        encoding: 'utf-8',
+        maxBuffer: 10 * 1024 * 1024,
+      });
+
+      const lastNewline = raw.lastIndexOf('\n');
+      const statusStr = lastNewline >= 0 ? raw.slice(lastNewline + 1).trim() : raw.trim();
+      const text = lastNewline >= 0 ? raw.slice(0, lastNewline) : '';
+      const status = Number.parseInt(statusStr, 10) || 0;
+      return {
+        ok: status >= 200 && status < 300,
+        status,
+        statusText: '',
+        text,
+      };
+    } catch {
+      throw fetchErr;
+    }
+  }
+}
+
 async function main() {
   console.log('\n🚀 Flip Phillips SEO & Knowledge Graph Nudge');
   console.log('────────────────────────────────────────────────────────');
@@ -61,12 +105,11 @@ async function main() {
   // 1. Check if key file is live on production yet
   let keyLive = false;
   try {
-    const keyRes = await fetch(KEY_LOCATION, { method: 'GET' });
+    const keyRes = await httpRequest(KEY_LOCATION, { method: 'GET' });
     if (keyRes.ok) {
-      const text = (await keyRes.text()).trim();
-      keyLive = text === INDEXNOW_KEY;
+      keyLive = keyRes.text.trim() === INDEXNOW_KEY;
     }
-  } catch (err) {
+  } catch {
     // ignore network error here, handled below
   }
 
@@ -81,7 +124,7 @@ async function main() {
   // 2. Submit batch to IndexNow (Bing, DuckDuckGo, Yandex, Seznam, Naver)
   console.log(`\n📡 Submitting ${urlList.length} URLs to IndexNow (api.indexnow.org)...`);
   try {
-    const res = await fetch('https://api.indexnow.org/indexnow', {
+    const res = await httpRequest('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
@@ -98,8 +141,7 @@ async function main() {
       console.log(`✅ IndexNow accepted all ${urlList.length} URLs! (HTTP ${res.status})`);
       console.log(`   Bing, DuckDuckGo, Yandex, and partner engines have been notified to crawl.`);
     } else {
-      const body = await res.text();
-      console.log(`ℹ️  IndexNow returned HTTP ${res.status}: ${body || res.statusText}`);
+      console.log(`ℹ️  IndexNow returned HTTP ${res.status}: ${res.text || res.statusText}`);
       if (!keyLive) {
         console.log(`   (This is expected until the new commit is deployed to https://${HOST})`);
       }
@@ -111,7 +153,7 @@ async function main() {
   // 3. Check live Sitemap & Google Search Console instructions
   console.log('\n🔍 Google Search Console & Knowledge Graph Status:');
   try {
-    const smRes = await fetch(SITEMAP_URL, { method: 'HEAD' });
+    const smRes = await httpRequest(SITEMAP_URL, { method: 'HEAD' });
     if (smRes.ok) {
       console.log(`✅ Live sitemap verified at ${SITEMAP_URL}`);
     } else {
