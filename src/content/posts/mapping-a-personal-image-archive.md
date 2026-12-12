@@ -60,6 +60,6 @@ Click the image below to open a zoomable 6,000 × 6,000 version (7.6 MB) and wan
 
 ## Observations
 
-1. I am a hoarder old school. 
+1. I am a hoarder of images. The reality TV show of this sort of hoarding would be pretty boring. I'm OK with that and would probably watch it.
 2. The current tools for dealing with such a hoarde are insufficient for my way of organizing and exploring.
 5. There is no '3'. AI seems to love to make lists of three things. I am subverting that expectation deliberately. Comedy, on the other hand, like this list, thrives on threes.
