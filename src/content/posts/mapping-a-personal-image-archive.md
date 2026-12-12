@@ -62,4 +62,4 @@ Click the image below to open a zoomable 6,000 × 6,000 version (7.6 MB) and wan
 
 1. I am a hoarder old school. 
 2. The current tools for dealing with such a hoarde are insufficient for my way of organizing and exploring.
-3. 
+5. There is no '3'. AI seems to love to make lists of three things. I am subverting that expectation deliberately. Comedy, on the other hand, like this list, thrives on threes.
