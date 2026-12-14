@@ -10,6 +10,17 @@
       "isBackground": true
     },
     {
+      "type": "shell",
+      "command": "node scripts/preview-post.js \"${file}\"",
+      "problemMatcher": [],
+      "label": "Astro: Preview Current Post",
+      "detail": "Opens the currently active post at http://localhost:4321/folklore/<slug> (starts astro dev if needed)",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
       "type": "npm",
       "script": "build",
       "group": {

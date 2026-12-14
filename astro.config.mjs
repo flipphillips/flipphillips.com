@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
+import { remarkPandocFootnotes } from './src/plugins/remark-pandoc-footnotes.js';
 import rehypeKatex from 'rehype-katex';
 import { rehypeVideo } from './src/plugins/rehype-video.js';
 import { rehypeWolfram } from './src/plugins/rehype-wolfram.js';
@@ -21,7 +22,7 @@ export default defineConfig({
   integrations: [mdx()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkPandocFootnotes],
       rehypePlugins: [rehypeKatex, rehypeVideo, rehypeWolfram],
     }),
   },

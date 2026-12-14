@@ -9,6 +9,7 @@
     "build": "astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "pagefind": "pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
+    "preview:post": "node scripts/preview-post.js",
     "astro": "astro",
     "new:post": "node scripts/new-post.js",
     "new:pub": "node scripts/new-pub.js",

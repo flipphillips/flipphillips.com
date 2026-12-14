@@ -42,6 +42,13 @@ const cleanExcerpt = (post.data.excerpt || '')
   .replace(/\s+/g, ' ')
   .trim();
 
+const wordCount = (post.body || '')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/[#*_`[\]()]/g, ' ')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+
 const blogPostingSchema: Record<string, any> = {
   "@type": "BlogPosting",
   "@id": `${postUrl}#article`,
@@ -49,6 +56,8 @@ const blogPostingSchema: Record<string, any> = {
   "headline": post.data.title,
   "description": cleanExcerpt || `${post.data.title} — by Flip Phillips`,
   "url": postUrl,
+  "inLanguage": "en-US",
+  ...(wordCount > 0 ? { "wordCount": wordCount } : {}),
   "author": { "@id": "https://flipphillips.com/#person" },
   "publisher": { "@id": "https://flipphillips.com/#person" },
   ...(post.data.date ? { "datePublished": new Date(post.data.date).toISOString() } : {}),
@@ -58,7 +67,32 @@ const blogPostingSchema: Record<string, any> = {
   ...(post.data.categories && post.data.categories.length > 0 ? { "articleSection": post.data.categories } : {}),
 };
 
-const jsonLdNodes: Record<string, any>[] = [blogPostingSchema];
+const breadcrumbSchema: Record<string, any> = {
+  "@type": "BreadcrumbList",
+  "@id": `${postUrl}#breadcrumb`,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://flipphillips.com/",
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Folklore",
+      "item": "https://flipphillips.com/folklore",
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": post.data.title,
+      "item": postUrl,
+    },
+  ],
+};
+
+const jsonLdNodes: Record<string, any>[] = [blogPostingSchema, breadcrumbSchema];
 const extraMeta: Array<{ name: string; content: string }> = [];
 
 if (linkedPub) {
