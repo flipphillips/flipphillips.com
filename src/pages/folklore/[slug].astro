@@ -149,7 +149,7 @@ if (linkedPub) {
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400 mb-4">
         {formattedDate && <time datetime={post.data.date}>{formattedDate}</time>}
         {post.data.isFolklore && (
-          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-sans font-medium text-[11px]">
+          <span class="px-2.5 py-0.5 rounded-full bg-rit-50 dark:bg-rit-950/70 text-rit-700 dark:text-rit-300 font-sans font-medium text-[11px]">
             ✦ Folklore Story
           </span>
         )}
@@ -181,9 +181,9 @@ if (linkedPub) {
     </header>
 
     {linkedPub && (
-      <aside class="mb-10 p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <aside class="mb-10 p-5 rounded-2xl bg-rit-50/70 dark:bg-rit-950/30 border border-rit-200/80 dark:border-rit-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="min-w-0">
-          <div class="flex items-center gap-2 text-xs font-mono text-blue-700 dark:text-blue-300 font-semibold mb-1">
+          <div class="flex items-center gap-2 text-xs font-mono text-rit-700 dark:text-rit-300 font-semibold mb-1">
             <span>📄 Companion Academic Publication</span>
             <span>&bull;</span>
             <span>{linkedPub.year}</span>
@@ -223,16 +223,16 @@ if (linkedPub) {
     <!-- Content Body with Markdown / Typography -->
     <div class="prose prose-neutral dark:prose-invert prose-lg max-w-none font-sans
       prose-headings:font-serif prose-headings:font-bold prose-headings:tracking-tight
-      prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
+      prose-a:text-rit-600 dark:prose-a:text-rit-400 prose-a:no-underline hover:prose-a:underline
       prose-img:rounded-xl prose-img:shadow-md prose-img:my-6
-      prose-blockquote:border-l-blue-500 prose-blockquote:font-serif prose-blockquote:italic
+      prose-blockquote:border-l-rit-500 prose-blockquote:font-serif prose-blockquote:italic
       prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-pre:rounded-xl">
       <Content />
     </div>
 
     <!-- Navigation footer -->
     <div class="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex justify-between items-center text-sm font-sans">
-      <a href="/folklore" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">
+      <a href="/folklore" class="font-medium text-rit-600 dark:text-rit-400 hover:underline">
         &larr; Back to all Folklore
       </a>
       <a href="/" class="font-medium text-neutral-500 dark:text-neutral-400 hover:underline">

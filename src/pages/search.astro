@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         {['Pixar', 'Haptics', 'Gibson', 'Feelies', 'Spectrophotometry', 'Materials', 'Laser', 'VSS', 'Motion'].map(term => (
           <button
             type="button"
-            class="search-pill px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/60 dark:hover:text-blue-300 transition-colors cursor-pointer"
+            class="search-pill px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-rit-50 hover:text-rit-600 dark:hover:bg-rit-950/60 dark:hover:text-rit-300 transition-colors cursor-pointer"
             data-term={term}
           >
             #{term}
@@ -75,7 +75,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     /* Theme Pagefind UI to match IBM Plex typography & site colors */
     :root {
       --pagefind-ui-scale: 0.95;
-      --pagefind-ui-primary: #2563eb;
+      --pagefind-ui-primary: #c75300;
       --pagefind-ui-text: #171717;
       --pagefind-ui-background: #ffffff;
       --pagefind-ui-border: #e5e5e5;
@@ -88,7 +88,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     html.dark {
-      --pagefind-ui-primary: #60a5fa;
+      --pagefind-ui-primary: #ff8533;
       --pagefind-ui-text: #f5f5f5;
       --pagefind-ui-background: #171717;
       --pagefind-ui-border: #262626;
@@ -113,8 +113,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .pagefind-ui__search-input:focus {
       outline: none !important;
-      border-color: #3b82f6 !important;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+      border-color: #f76902 !important;
+      box-shadow: 0 0 0 3px rgba(247, 105, 2, 0.16) !important;
     }
 
     /* Result cards */
@@ -141,11 +141,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     .pagefind-ui__result-link:hover {
-      color: #2563eb !important;
+      color: #c75300 !important;
     }
 
     html.dark .pagefind-ui__result-link:hover {
-      color: #60a5fa !important;
+      color: #ff8533 !important;
     }
 
     .pagefind-ui__result-excerpt {
@@ -162,16 +162,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     /* Keyword highlight styling */
     .pagefind-ui__result-excerpt mark {
-      background-color: #fef08a !important;
-      color: #854d0e !important;
+      background-color: #ffead5 !important;
+      color: #823606 !important;
       padding: 1px 4px !important;
       border-radius: 4px !important;
       font-weight: 500 !important;
     }
 
     html.dark .pagefind-ui__result-excerpt mark {
-      background-color: #854d0e/60 !important;
-      color: #fef08a !important;
+      background-color: rgba(247, 105, 2, 0.28) !important;
+      color: #ffead5 !important;
     }
 
     .pagefind-ui__button {

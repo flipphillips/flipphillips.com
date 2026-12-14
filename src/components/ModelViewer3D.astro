@@ -18,7 +18,7 @@ const viewerId = 'viewer-' + Math.random().toString(36).substring(7);
   <div class="px-6 py-4 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-3 bg-neutral-950/70">
     <div>
       <h3 class="text-base font-serif font-semibold text-neutral-100 flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rit-500 animate-pulse"></span>
         {title}
       </h3>
       <p class="text-xs text-neutral-400 mt-0.5 font-mono">{caption}</p>
@@ -38,7 +38,7 @@ const viewerId = 'viewer-' + Math.random().toString(36).substring(7);
 
   <div class="relative w-full h-[460px] bg-[#121418] flex items-center justify-center select-none overflow-hidden">
     <div id={`${viewerId}-loading`} class="absolute inset-0 flex flex-col items-center justify-center bg-[#121418]/90 z-10 transition-opacity duration-300">
-      <div class="w-10 h-10 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+      <div class="w-10 h-10 border-4 border-rit-500/20 border-t-rit-500 rounded-full animate-spin"></div>
       <p class="text-xs text-neutral-400 mt-3 font-mono">Loading 3D Laser Scan geometry...</p>
     </div>
     
@@ -51,7 +51,7 @@ const viewerId = 'viewer-' + Math.random().toString(36).substring(7);
 
   <div class="px-6 py-3 bg-neutral-950 text-xs text-neutral-400 border-t border-neutral-800 flex justify-between items-center font-mono">
     <span>NextEngine Laser Scan &bull; CC BY-NC-SA 4.0</span>
-    <a href="https://github.com/skidvision/Feelies" target="_blank" class="text-blue-400 hover:underline">
+    <a href="https://github.com/skidvision/Feelies" target="_blank" class="text-rit-400 hover:underline">
       View Dataset on GitHub &rarr;
     </a>
   </div>

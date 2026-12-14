@@ -2,6 +2,27 @@
 @plugin "@tailwindcss/typography";
 @import "katex/dist/katex.min.css";
 
+@theme {
+  /* Official RIT Brand Portal Palette (https://www.rit.edu/brandportal/colors) */
+  --color-rit-50: #fff6ed;
+  --color-rit-100: #ffead5;
+  --color-rit-200: #fed1aa;
+  --color-rit-300: #fdb074;
+  --color-rit-400: #ff8533; /* Dark-mode accessible RIT orange */
+  --color-rit-500: #f76902; /* Official RIT Orange (PMS 1505 C) */
+  --color-rit-600: #c75300; /* Official RIT WCAG-accessible Orange */
+  --color-rit-700: #a34300; /* Deep RIT orange for badges & hover */
+  --color-rit-800: #823606;
+  --color-rit-900: #692e0a;
+  --color-rit-950: #381503;
+
+  /* Official RIT Neutral Grays (PMS 427 C / 429 C / 430 C / Warm Gray 1 C) */
+  --color-rit-gray-light: #d0d3d4;
+  --color-rit-gray: #a2aaad;
+  --color-rit-gray-dark: #7c878e;
+  --color-rit-warm-gray: #d7d2cb;
+}
+
 :root {
   --font-serif: "IBM Plex Serif", Georgia, Cambria, serif;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -61,19 +82,19 @@ a[data-footnote-ref] {
   font-weight: 600;
   padding: 0 0.15rem;
   margin: 0 0.05rem;
-  color: #2563eb;
+  color: var(--color-rit-600);
   text-decoration: none !important;
   border-radius: 0.2rem;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 :is(.dark) a[data-footnote-ref] {
-  color: #60a5fa;
+  color: var(--color-rit-400);
 }
 
 a[data-footnote-ref]:hover {
   text-decoration: underline !important;
-  background-color: rgba(59, 130, 246, 0.12);
+  background-color: rgba(247, 105, 2, 0.12);
 }
 
 /* Footnotes bottom section */
@@ -163,7 +184,7 @@ a[data-footnote-backref],
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.95em;
-  color: #2563eb !important;
+  color: var(--color-rit-600) !important;
   text-decoration: none !important;
   padding: 0 0.2rem;
   border-radius: 0.2rem;
@@ -172,19 +193,19 @@ a[data-footnote-backref],
 
 :is(.dark) a[data-footnote-backref],
 :is(.dark) .data-footnote-backref {
-  color: #60a5fa !important;
+  color: var(--color-rit-400) !important;
 }
 
 a[data-footnote-backref]:hover,
 .data-footnote-backref:hover {
-  color: #1d4ed8 !important;
-  background-color: rgba(59, 130, 246, 0.12);
+  color: var(--color-rit-700) !important;
+  background-color: rgba(247, 105, 2, 0.12);
   transform: translateY(-1px);
 }
 
 :is(.dark) a[data-footnote-backref]:hover,
 :is(.dark) .data-footnote-backref:hover {
-  color: #93c5fd !important;
+  color: var(--color-rit-300) !important;
 }
 
 /* Smooth anchor targeting with visual highlight pulse */
@@ -194,7 +215,7 @@ a[data-footnote-backref]:hover,
 
 @keyframes footnote-target-pulse {
   0% {
-    background-color: rgba(59, 130, 246, 0.22);
+    background-color: rgba(247, 105, 2, 0.22);
   }
   100% {
     background-color: transparent;
