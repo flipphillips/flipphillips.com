@@ -9,21 +9,23 @@ featuredImage: "/images/clip-atlas-map.png"
 excerpt: "Mapping 24,538 images from a personal visual archive collected since 1982—from its hand-built folder graph in Wolfram Language to CLIP and UMAP embeddings in semantic space."
 ---
 
+[![Pictures Gallery Browser with OKLab Perceptual Sidebar](/images/pictures-browser-gallery.jpg)](/images/pictures-browser-gallery.jpg)
+
 Long before Pinterest existed, I started keeping a personal archive of images — scans, tear sheets, posters, book covers, diagrams, illusions, snapshots, and oddities I've been accumulating since 1982. Over four decades, it has grown to roughly 30,000 files, organized by hand into a sprawling hierarchy of folders. Some of the sources include photographic film I have scanned, computer generated images from my original Macintosh and scads of things I find visually interesting, funny, or just worth keeping.
 
 Over that same timeline, I have reorganized, renamed, tagged, refiled, folded, spindled, mutilated, and otherwise curated the archive countless times, trying to impose order on an ever-expanding collection.
 
 Luckily there are folks out there maintaining tools for reading ancient formats (PICT resources from Apple, for example!). Thanks to all y'all for that.
 
-Growing weary of the various media organization programs^[I'm looking at you, Bridge. RIP [iView Media Pro](https://en.wikipedia.org/wiki/Phase_One_Media_Pro). May you rest in ] I vibe-coded a web interface to view the archive the way I actually think about it—by visual and semantic relationships rather than rigid folder hierarchies.^[The first thing I've truly vibe-coded. I have thoughts on this I'm happy to ramble on about for hours.]
-ye
+Growing weary of the various media organization programs^[I'm looking at you, Bridge. RIP [iView Media Pro](https://en.wikipedia.org/wiki/Phase_One_Media_Pro).] I vibe-coded [a web interface](https://github.com/ritmps/pictures-tools) to view the archive the way I actually think about it—by visual and semantic relationships rather than rigid folder hierarchies.^[The first thing I've truly vibe-coded. I have thoughts on this I'm happy to ramble on about for hours.]
+
 Turns out, there are a bunch of nice tools out there for visualizing and exploring large image collections in semantic space. CLIP and UMAP have become a go-to combination for this kind of work, letting me map tens of thousands of images into a coherent 2D layout that reveals patterns and relationships.
 
-I have a Mathematica-based system as well, which I use for computational network analysis and visualization of the archive. But for just pure viewing and brainstorming, I use Safari on a server running on my local machine.
+I have a Mathematica-based system as well, which I use for computational network analysis and visualization of the archive. But for just pure viewing and brainstorming, I use Safari on a server running on my local machine—the whole toolkit is up on GitHub as [`ritmps/pictures-tools`](https://github.com/ritmps/pictures-tools).
 
 ### The Folder Graph
 
-Here's a view of the directory structure as it existss today — rendered using Wolfram Language's graph and community-layout tools. Each node represents a folder in the archive, grouped into communities with bundled edges tracing how the hierarchy branches and connects.
+Here's a view of the directory structure as it exists today — rendered using Wolfram Language's graph and community-layout tools. Each node represents a folder in the archive, grouped into communities with bundled edges tracing how the hierarchy branches and connects.
 
 [![Folder community graph of the picture library rendered in Wolfram Language](/images/picture-library-graph.png)](/images/picture-library-graph.png)
 
