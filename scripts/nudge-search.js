@@ -166,7 +166,7 @@ async function main() {
   console.log(`   • Google discovers ${SITEMAP_URL} automatically via /robots.txt.`);
   console.log(`   • For an instant first-time crawl in Google Search Console, open:`);
   console.log(`     https://search.google.com/search-console/sitemaps?resource_id=sc-domain:${HOST}`);
-  console.log(`     and enter: sitemap.xml\n`);
+  console.log(`     and enter: ${SITEMAP_URL}\n`);
 }
 
 main();
