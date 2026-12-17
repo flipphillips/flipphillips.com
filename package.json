@@ -12,6 +12,7 @@
     "preview:post": "node scripts/preview-post.js",
     "astro": "astro",
     "new:post": "node scripts/new-post.js",
+    "new:draft": "node scripts/new-post.js --draft",
     "new:pub": "node scripts/new-pub.js",
     "images:optimize": "node scripts/optimize-images.js",
     "images:check": "node scripts/optimize-images.js --dry-run",

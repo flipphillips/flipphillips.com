@@ -21,7 +21,7 @@ function cleanExcerpt(raw?: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('posts')).sort(
+  const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
     (a, b) => new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime()
   );
 

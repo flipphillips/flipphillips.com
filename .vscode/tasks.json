@@ -47,6 +47,13 @@
     },
     {
       "type": "npm",
+      "script": "new:draft",
+      "problemMatcher": [],
+      "label": "Astro: New Draft Post",
+      "detail": "Interactively create a new draft post (draft: true — previewable in dev, excluded from production builds)"
+    },
+    {
+      "type": "npm",
       "script": "new:pub",
       "problemMatcher": [],
       "label": "Astro: Add Publication (via DOI)",

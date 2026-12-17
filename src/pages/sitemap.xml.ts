@@ -14,7 +14,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection('posts');
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
 
   const staticRoutes = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },

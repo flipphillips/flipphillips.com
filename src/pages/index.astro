@@ -7,7 +7,7 @@ import PublicationCard from '../components/PublicationCard.astro';
 import { getCollection } from 'astro:content';
 import { publications } from '../data/publications';
 
-const allPosts = await getCollection('posts');
+const allPosts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
 
 // Sort by date descending
 allPosts.sort((a, b) => new Date(b.data.date || '').getTime() - new Date(a.data.date || '').getTime());

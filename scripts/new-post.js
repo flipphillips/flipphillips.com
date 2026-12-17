@@ -109,10 +109,25 @@ async function handleAssetInput(input, targetDir, defaultPrefix, maxDim = 2048) 
 }
 
 async function main() {
-  console.log('\n📝 New Post / Folklore Creator for flipphillips.com\n');
+  const rawArgs = process.argv.slice(2);
+  let draftFlag = false;
+  const titleParts = [];
+  for (const arg of rawArgs) {
+    if (arg === '--draft' || arg === '-d') {
+      draftFlag = true;
+    } else {
+      titleParts.push(arg);
+    }
+  }
+
+  console.log(
+    draftFlag
+      ? '\n📝 New Draft Post Creator for flipphillips.com\n'
+      : '\n📝 New Post / Folklore Creator for flipphillips.com\n'
+  );
   const prompter = new Prompter();
 
-  let title = process.argv.slice(2).join(' ').trim();
+  let title = titleParts.join(' ').trim();
   if (!title) {
     title = await prompter.ask('Title: ');
   }
@@ -139,6 +154,12 @@ async function main() {
 
   const isFolkloreAns = await prompter.ask('Is this a Folklore story? (Y/n): ');
   const isFolklore = !isFolkloreAns || isFolkloreAns.toLowerCase().startsWith('y');
+
+  let isDraft = draftFlag;
+  if (!draftFlag) {
+    const isDraftAns = await prompter.ask('Save as draft (hidden from production builds)? (y/N): ');
+    isDraft = isDraftAns.toLowerCase().startsWith('y');
+  }
 
   const category = isFolklore ? 'Folklore' : 'Dispatches';
   const rawTags = await prompter.ask('Tags (comma-separated, optional): ');
@@ -168,6 +189,10 @@ async function main() {
     `isFolklore: ${isFolklore}`,
   ];
 
+  if (isDraft) {
+    frontmatter.push('draft: true');
+  }
+
   if (featuredImage) {
     frontmatter.push(`featuredImage: ${JSON.stringify(featuredImage)}`);
   }
@@ -187,8 +212,11 @@ async function main() {
 
   fs.writeFileSync(filePath, frontmatter.join('\n'), 'utf-8');
 
-  console.log(`\n✅ Created: src/content/posts/${slug}.md`);
+  console.log(`\n✅ Created${isDraft ? ' draft' : ''}: src/content/posts/${slug}.md`);
   console.log(`🔗 URL will be: /folklore/${slug}`);
+  if (isDraft) {
+    console.log('🚧 Draft mode: visible in `npm run dev` / `Astro: Preview Current Post`, excluded from production builds until `draft: true` is removed.');
+  }
 
   // Try opening in VS Code if available
   try {
