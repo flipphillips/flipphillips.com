@@ -35,7 +35,7 @@ const imgMatch = post.body?.match(/!\[.*?\]\((.*?)\)/);
 const rawPostImage = post.data.featuredImage || post.data.image || linkedPub?.image || (imgMatch ? imgMatch[1] : null);
 const postImage = rawPostImage ? rawPostImage.replace(/\?ssl=1$/, '') : null;
 
-const postUrl = `https://flipphillips.com/folklore/${slug}`;
+const postUrl = `https://flipphillips.com/folklore/${slug}/`;
 const cleanExcerpt = (post.data.excerpt || '')
   .replace(/\[Read More\]\(.*?\)/gi, '')
   .replace(/\[Read More\].*$/gi, '')
@@ -81,7 +81,7 @@ const breadcrumbSchema: Record<string, any> = {
       "@type": "ListItem",
       "position": 2,
       "name": "Folklore",
-      "item": "https://flipphillips.com/folklore",
+      "item": "https://flipphillips.com/folklore/",
     },
     {
       "@type": "ListItem",

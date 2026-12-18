@@ -7,12 +7,12 @@ categories: ["Bloggery","Folklore"]
 tags: ["history","knuth","latex","pixar","porter","powerpoint","presentations","talks","tufte"]
 isFolklore: true
 isPublication: false
-excerpt: "Some history of style. Once upon a time, Ed Tufte called me a “sanctimonious assohole”. I suggested that he up the dosage of his medications and stopped recommending his books to my students and colleagues. But — The… [Read More](https://flipphillips.com/bloggery/on-talks-and-slides/)"
+excerpt: "Some history of style. Once upon a time, Ed Tufte called me a “sanctimonious asshole”. I suggested that he up the dosage of his medications and stopped recommending his books to my students and colleagues. But — The… [Read More](https://flipphillips.com/bloggery/on-talks-and-slides/)"
 ---
 
 Some history of style.
 
-Once upon a time, Ed Tufte called me a “sanctimonious assohole”. I suggested that he up the dosage of his medications and stopped recommending his books to my students and colleagues[^1]. But — [The Cognitive Style of PowerPoint](https://www.edwardtufte.com/tufte/powerpoint) remains a pretty good essay (sometimes excessive) on some of its ills.
+Once upon a time, Ed Tufte called me a “sanctimonious asshole”. I suggested that he up the dosage of his medications and stopped recommending his books to my students and colleagues[^1]. But — [The Cognitive Style of PowerPoint](https://www.edwardtufte.com/tufte/powerpoint) remains a pretty good essay (sometimes excessive) on some of its ills.
 
 I grew up in a [Kodak Slide Carousel](https://porterelectronics.com/kodak-4200-carousel-slide-projector/) era of presentations. Every ‘big’ talk I went to as an undergrad was formatted that way – Ektachrome 35mm slides. Usually of images — text was actually _difficult_ to put on them, you needed a copy stand or a slide printing rig[^2]. Now you just type words and, boom, you’re done. Add some clip art of puppies or maybe some insane typographical effects and you get the sort of talk everyone loves to hate.
 

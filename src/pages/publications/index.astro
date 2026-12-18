@@ -13,7 +13,7 @@ const highlightCount = sortedPubs.filter(p => p.highlight).length;
 const publicationsPageSchema = {
   "@type": "CollectionPage",
   "@id": "https://flipphillips.com/publications/#collection",
-  "url": "https://flipphillips.com/publications",
+  "url": "https://flipphillips.com/publications/",
   "name": "Publications & Research — Flip Phillips",
   "description": "Peer-reviewed scientific journal articles, conference proceedings, and book chapters by Flip Phillips.",
   "about": { "@id": "https://flipphillips.com/#person" },
@@ -25,7 +25,7 @@ const publicationsPageSchema = {
       "position": idx + 1,
       "item": {
         "@type": "ScholarlyArticle",
-        "@id": `https://flipphillips.com/publications#${pub.id}`,
+        "@id": `https://flipphillips.com/publications/#${pub.id}`,
         "headline": pub.title,
         "name": pub.title,
         "datePublished": String(pub.year),
