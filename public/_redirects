@@ -1,8 +1,0 @@
-/blog /folklore/ 301
-/blog/ /folklore/ 301
-/blog/:slug /folklore/:slug/ 301
-/blog/:slug/ /folklore/:slug/ 301
-/bloggery /folklore/ 301
-/bloggery/ /folklore/ 301
-/bloggery/:slug /folklore/:slug/ 301
-/bloggery/:slug/ /folklore/:slug/ 301

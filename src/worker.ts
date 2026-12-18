@@ -6,6 +6,8 @@ interface Env {
 
 const CANONICAL_ORIGIN = 'https://flipphillips.com';
 
+// Note: www.flipphillips.com -> flipphillips.com (301) and http -> https
+// are handled upstream by Cloudflare Dashboard Redirect Rules / Always Use HTTPS.
 function canonicalizeLegacyPath(pathname: string): string | null {
   if (pathname === '/blog' || pathname === '/blog/' || pathname === '/bloggery' || pathname === '/bloggery/') {
     return '/folklore/';
@@ -20,8 +22,8 @@ function canonicalizeLegacyPath(pathname: string): string | null {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const origin =
-      url.hostname === 'localhost' || url.hostname === '127.0.0.1' ? url.origin : CANONICAL_ORIGIN;
+    const isProd = url.hostname === 'flipphillips.com' || url.hostname === 'www.flipphillips.com';
+    const origin = isProd ? CANONICAL_ORIGIN : url.origin;
 
     // 1. Single-hop permanent redirect for legacy /blog and /bloggery routes
     const legacyTarget = canonicalizeLegacyPath(url.pathname);
