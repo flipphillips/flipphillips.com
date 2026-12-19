@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
   const items = posts
     .map((post) => {
       const slug = post.data.slug || post.id.replace(/\.mdx?$/, '');
-      const url = `${SITE_URL}/folklore/${slug}`;
+      const url = `${SITE_URL}/folklore/${slug}/`;
       const description =
         cleanExcerpt(post.data.excerpt) ||
         `${post.data.title} — Archival story and research notes by Flip Phillips.`;
@@ -56,7 +56,7 @@ export const GET: APIRoute = async () => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Flip Phillips — Folklore &amp; Dispatches</title>
-    <link>${SITE_URL}/folklore</link>
+    <link>${SITE_URL}/folklore/</link>
     <description>Research notes, computer graphics folklore, perception, and dispatches by Flip Phillips.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>

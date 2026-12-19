@@ -18,10 +18,10 @@ export const GET: APIRoute = async () => {
 
   const staticRoutes = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
-    { path: '/about', priority: '0.9', changefreq: 'monthly' },
-    { path: '/publications', priority: '0.9', changefreq: 'monthly' },
-    { path: '/folklore', priority: '0.9', changefreq: 'weekly' },
-    { path: '/software', priority: '0.8', changefreq: 'monthly' },
+    { path: '/about/', priority: '0.9', changefreq: 'monthly' },
+    { path: '/publications/', priority: '0.9', changefreq: 'monthly' },
+    { path: '/folklore/', priority: '0.9', changefreq: 'weekly' },
+    { path: '/software/', priority: '0.8', changefreq: 'monthly' },
     { path: '/pubs/Flip%20Phillips%20External%20CV.pdf', priority: '0.7', changefreq: 'monthly' },
   ];
 
@@ -43,7 +43,7 @@ export const GET: APIRoute = async () => {
       const rawDate = post.data.modified || post.data.date;
       const lastmod = rawDate ? new Date(rawDate).toISOString().split('T')[0] : today;
       return `  <url>
-    <loc>${escapeXml(`${SITE_URL}/folklore/${slug}`)}</loc>
+    <loc>${escapeXml(`${SITE_URL}/folklore/${slug}/`)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
