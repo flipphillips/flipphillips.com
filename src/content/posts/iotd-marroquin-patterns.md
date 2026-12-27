@@ -29,4 +29,4 @@ Here, on Wolfram Cloud, you can manipulate it yourself —
 
 ## Reference
 
-[Marroquín, J. L. (1976). _Human Visual Perception of Structure_.](http://dspace.mit.edu/handle/1721.1/27482)
+[Marroquín, J. L. (1976). _Human Visual Perception of Structure_.](https://dspace.mit.edu/handle/1721.1/27482)
