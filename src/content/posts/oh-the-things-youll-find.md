@@ -18,7 +18,7 @@ I got to hang out with Brian Eno, visited him on Guy Fawkes Night while I happen
 
 Somehow, I seem to have come upon the code for one of the things I wrote –
 
-[![](/images/uploads/2024/05/Screenshot-2024-05-28-at-5.20.13%E2%80%AFPM.png)](/images/uploads/2024/05/Screenshot-2024-05-28-at-5.20.13%E2%80%AFPM.png?ssl=1)
+[![](/images/uploads/2024/05/Screenshot-2024-05-28-at-5.20.13-PM.png)](/images/uploads/2024/05/Screenshot-2024-05-28-at-5.20.13-PM.png?ssl=1)
 
 I have a DAT with Black Tie / White Noise tracks. You could remix Bowie in real time. Man that was fun.
 
